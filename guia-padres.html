@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guía para Padres · Mente Deportiva PR</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -27,11 +27,12 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'DM Sans', system-ui, sans-serif;
   background: var(--bg);
   color: var(--body);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 /* ── NAV ───────────────────────────────────── */
@@ -41,7 +42,8 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 56px;
+  gap: 1rem;
+  min-height: 56px;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -54,14 +56,22 @@ nav {
   color: var(--white);
   letter-spacing: .04em;
   text-decoration: none;
+  white-space: nowrap;
 }
 .nav-brand span { color: var(--green); }
-.nav-tag {
-  font-size: .72rem;
+.nav-back {
+  font-size: .78rem;
   color: #86EFAC;
-  font-weight: 500;
-  letter-spacing: .05em;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: .35rem .8rem;
+  border: 1px solid rgba(134,239,172,.35);
+  border-radius: var(--r-pill);
+  transition: background .15s, color .15s;
 }
+.nav-back:hover { background: var(--green); color: var(--green-deep); }
 
 /* ── HERO ──────────────────────────────────── */
 .hero {
@@ -162,7 +172,7 @@ nav {
   margin: 0 auto;
   padding: 1.25rem 1.25rem 4rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(318px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(318px, 100%), 1fr));
   gap: 1.4rem;
 }
 
@@ -174,6 +184,7 @@ nav {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   transition: box-shadow .2s ease, transform .2s ease;
 }
 .card:hover {
@@ -343,12 +354,25 @@ footer {
 }
 footer p { color: #86EFAC; font-size: .8rem; line-height: 1.8; }
 footer strong { color: var(--white); }
+footer a { color: #86EFAC; text-decoration: none; }
+footer a:hover { color: var(--white); }
 
 @media (max-width: 600px) {
+  nav { padding: .5rem 1rem; }
+  .nav-brand { font-size: .82rem; }
+  .nav-back { font-size: .72rem; padding: .3rem .7rem; }
   .hero { padding: 3.5rem 1.25rem 3rem; }
+  .sec-head { padding: 2.5rem 1.25rem .5rem; }
+  .sec-head h2 { font-size: 1.35rem; }
   .grid { padding: 1rem 1rem 3rem; }
+  .card-bd, .card-hd { padding-left: 1.15rem; padding-right: 1.15rem; }
   .banner { padding: 0 1rem; }
   .banner-inner { padding: 1.8rem 1.25rem; }
+  .btn-full { width: 100%; text-align: center; white-space: normal; }
+}
+@media (max-width: 360px) {
+  .nav-brand { font-size: .74rem; }
+  .nav-back .txt { display: none; }
 }
 </style>
 </head>
@@ -356,8 +380,8 @@ footer strong { color: var(--white); }
 
 <!-- NAV -->
 <nav>
-  <a class="nav-brand" href="#"><span>MENTE</span> DEPORTIVA PR</a>
-  <span class="nav-tag">Guía para Padres · 8 Capítulos</span>
+  <a class="nav-brand" href="/"><span>MENTE</span> DEPORTIVA PR</a>
+  <a class="nav-back" href="/">← <span class="txt">Volver al </span>inicio</a>
 </nav>
 
 <!-- HERO -->
@@ -526,7 +550,7 @@ footer strong { color: var(--white); }
           <span class="tag">El continuo de la motivación (visual)</span>
           <span class="tag">5 patrones de presión invisible</span>
           <span class="tag">10 pares Apoya / Destruye la motivación</span>
-          <span class="tag">Test: ¿alimentas o apaga la llama?</span>
+          <span class="tag">Test: ¿alimentas o apagas la llama?</span>
         </div>
       </div>
       <div class="card-cta">
@@ -606,6 +630,7 @@ footer strong { color: var(--white); }
 <footer>
   <p><strong>Mente Deportiva PR</strong> · Gilvian Díaz Arroyo</p>
   <p>939.940.1393 · gilvian2@gmail.com · @mentedeportivapr</p>
+  <p><a href="/">← Volver a mentedeportivapr.com</a></p>
   <p style="margin-top:.3rem; font-size:.73rem; color:rgba(134,239,172,.55);">Entrenamiento mental aplicado al deporte · Puerto Rico</p>
 </footer>
 
